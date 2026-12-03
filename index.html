@@ -10,13 +10,13 @@
 </head>
 <body>
 <div class="wrap">
-  <header><a class="brand" href="/"><img src="/icon.png" alt="">anydecks</a><a class="nav admin-only" href="https://get.anydecks.app/" hidden>Download</a></header>
+  <header><a class="brand" href="/"><img src="/icon.png" alt="">anydecks</a><a class="nav" href="https://get.anydecks.app/">Download</a></header>
 
   <section class="hero">
     <h1>Play B2B from anywhere.</h1>
     <p>anydecks connects DJs across different locations, synchronises their setups and lets them mix together as if they were sharing the same booth.</p>
     <span class="pill">Private beta · invite only</span>
-    <p class="have admin-only" hidden>Already invited? <a href="https://get.anydecks.app/">Sign in and download →</a></p>
+    <p class="have">Already invited? <a href="https://get.anydecks.app/">Sign in and download →</a></p>
   </section>
 
   <section class="grid">
@@ -28,15 +28,5 @@
 
   <footer><a href="/privacy.html">Privacy</a><span>© 2026 anydecks</span></footer>
 </div>
-<script>
-// Downloads only for admins while anydecks is in development: the page asks
-// get.anydecks.app (same site, so the sign-in cookie comes along).
-fetch("https://get.anydecks.app/api/me/admin", { credentials: "include" })
-  .then(function (r) { return r.json(); })
-  .then(function (v) {
-    if (v && v.admin) document.querySelectorAll(".admin-only").forEach(function (e) { e.hidden = false; });
-  })
-  .catch(function () {});
-</script>
 </body>
 </html>
