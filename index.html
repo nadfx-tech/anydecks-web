@@ -19,6 +19,14 @@
     <p class="have">Already invited? <a href="https://get.anydecks.app/">Sign in and download →</a></p>
   </section>
 
+  <section class="shots">
+    <div class="thumbs">
+      <div class="thumb" role="button" tabindex="0" data-i="0"><div class="frame"><img src="/shots/booth.jpg" alt="anydecks Booth"></div></div>
+      <div class="thumb" role="button" tabindex="0" data-i="1"><div class="frame"><img src="/shots/setup.jpg" alt="anydecks Setup"></div></div>
+      <div class="thumb" role="button" tabindex="0" data-i="2"><div class="frame"><img src="/shots/people.jpg" alt="anydecks People"></div></div>
+    </div>
+  </section>
+
   <section class="grid">
     <div class="card"><h3>Booth</h3><p>Play together inside anydecks: your decks, your partner's decks and one shared mixer that either of you can touch. Tight to the millisecond.</p></div>
     <div class="card"><h3>Stream</h3><p>Play on your own gear – CDJs, an all-in-one or a controller. Your mix goes out, your partner's comes back in on a channel of your mixer. Go live, hand over, take over – right on your faders.</p></div>
@@ -28,5 +36,18 @@
 
   <footer><a href="/privacy.html">Privacy</a><span>© 2026 anydecks</span></footer>
 </div>
+<div class="box" id="box"><button class="navb l" id="prev" aria-label="Previous">‹</button><img id="big" alt=""><button class="navb r" id="next" aria-label="Next">›</button></div>
+<script>
+(function(){
+  var shots = ["/shots/booth.jpg", "/shots/setup.jpg", "/shots/people.jpg"];
+  var box = document.getElementById('box'), big = document.getElementById('big'), at = 0;
+  function show(i){ at = (i + shots.length) % shots.length; big.src = shots[at]; box.classList.add('on'); }
+  document.querySelectorAll('.thumb').forEach(function(b){ b.onclick = function(){ show(+b.dataset.i); }; b.onkeydown = function(e){ if (e.key === 'Enter') show(+b.dataset.i); }; });
+  box.onclick = function(e){ if (e.target === box || e.target === big) box.classList.remove('on'); };
+  document.getElementById('prev').onclick = function(e){ e.stopPropagation(); show(at - 1); };
+  document.getElementById('next').onclick = function(e){ e.stopPropagation(); show(at + 1); };
+  document.addEventListener('keydown', function(e){ if (!box.classList.contains('on')) return; if (e.key === 'Escape') box.classList.remove('on'); if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+})();
+</script>
 </body>
 </html>
